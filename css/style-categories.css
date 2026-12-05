@@ -1,0 +1,632 @@
+
+/* ---------- 1. Variables et réinitialisation ---------- */
+:root {
+  --night: #0a1128;
+  --navy: #101a3d;
+  --electric: #2f6bff;
+  --electric-light: #5b9bff;
+  --white: #ffffff;
+  --grey-50: #f5f7fb;
+  --grey-100: #eceff6;
+  --grey-300: #c5cbdb;
+  --grey-500: #6b7390;
+  --grey-700: #3a4160;
+  --accent: var(--electric);
+  --accent-soft: #e4edff;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(10, 17, 40, 0.10);
+  --font-title: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body.page-disparition {
+  --accent: #d6453d;
+  --accent-soft: #fdecec;
+}
+
+body.page-transformation {
+  --accent: #d98a00;
+  --accent-soft: #fff4e0;
+}
+
+body.page-emergents {
+  --accent: #2f6bff;
+  --accent-soft: #e4edff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--grey-700);
+  background: var(--grey-50);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--electric);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 2. Header et navigation ---------- */
+header#haut {
+  position: relative;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(47, 107, 255, 0.4), transparent 50%),
+    linear-gradient(135deg, var(--night), var(--navy));
+}
+
+header#haut::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5px;
+  background: var(--accent);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.logo:hover {
+  color: var(--electric-light);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--grey-100);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+nav a:hover {
+  background: rgba(91, 155, 255, 0.22);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+nav a.actif {
+  background: var(--accent);
+  color: var(--white);
+}
+
+nav ul.sous-nav {
+  padding-bottom: 14px;
+}
+
+nav ul.sous-nav a {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.85rem;
+}
+
+.entete-page {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 36px 0 56px;
+}
+
+.entete-page > img {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: flotte 5s ease-in-out infinite;
+}
+
+.etiquette {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+header h1 {
+  margin-bottom: 10px;
+  color: var(--white);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.chapeau {
+  max-width: 680px;
+  color: var(--grey-300);
+}
+
+/* ---------- 3. Mise en page principale (Flexbox) ---------- */
+.mise-en-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.contenu {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+aside#video {
+  flex: 0 0 340px;
+  position: sticky;
+  top: 24px;
+  padding: 24px;
+  border-radius: var(--radius);
+  border-top: 5px solid var(--accent);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+main section {
+  margin-bottom: 56px;
+}
+
+main section:last-child {
+  margin-bottom: 0;
+}
+
+main section > h2 {
+  margin-bottom: 26px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+main section > h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 1.1em;
+  margin-right: 12px;
+  border-radius: 4px;
+  background: var(--accent);
+  vertical-align: -0.15em;
+}
+
+/* ---------- 4. Articles de présentation ---------- */
+#presentation .groupe {
+  display: flex;
+  gap: 24px;
+}
+
+article {
+  padding: 26px;
+  border: 1px solid var(--grey-100);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#presentation article {
+  flex: 1;
+}
+
+article h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+article p + p {
+  margin-top: 12px;
+}
+
+article > p:first-of-type::first-letter {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- 5. Liste des métiers ---------- */
+#liste .metier {
+  margin-bottom: 26px;
+  border-left: 6px solid var(--accent);
+  opacity: 0;
+  animation: apparition 0.7s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#liste .metier:nth-of-type(2) {
+  animation-delay: 0.15s;
+}
+
+#liste .metier:nth-of-type(3) {
+  animation-delay: 0.3s;
+}
+
+#liste .metier:hover {
+  transform: translateX(6px);
+  box-shadow: 0 16px 36px rgba(10, 17, 40, 0.16);
+}
+
+.metier > header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.metier .numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.metier h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.metier dl > div {
+  padding: 12px 0;
+  border-top: 1px dashed var(--grey-300);
+}
+
+.metier dt {
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.metier dd {
+  margin: 0;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-top: 8px;
+}
+
+.technologies li {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ---------- 6. Conséquences / compétences ---------- */
+.deux-colonnes {
+  display: flex;
+  gap: 24px;
+}
+
+.deux-colonnes > article {
+  flex: 1;
+}
+
+.liste-coches {
+  list-style: none;
+}
+
+.liste-coches li {
+  position: relative;
+  padding: 6px 0 6px 28px;
+}
+
+.liste-coches li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.encadre {
+  margin: 24px 0 0;
+  padding: 20px 24px;
+  border-left: 5px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-style: italic;
+}
+
+.encadre cite {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-style: normal;
+  color: var(--grey-500);
+}
+
+.sources {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}
+
+/* ---------- 7. Aside vidéo ---------- */
+aside h2 {
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+}
+
+.cadre-video {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--night);
+}
+
+.cadre-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+aside p {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  color: var(--grey-500);
+}
+
+aside .bouton {
+  margin-top: 14px;
+}
+
+/* ---------- 8. Boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.bouton:hover {
+  color: var(--white);
+  filter: brightness(1.12);
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 22px rgba(10, 17, 40, 0.25);
+}
+
+.navigation-pages {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+/* ---------- 9. Footer ---------- */
+footer {
+  padding: 48px 0 24px;
+  background: var(--night);
+  color: var(--grey-300);
+  font-size: 0.94rem;
+}
+
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.pied > div {
+  flex: 1 1 240px;
+}
+
+footer h2 {
+  margin-bottom: 12px;
+  color: var(--white);
+  font-size: 1.05rem;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer li {
+  padding: 4px 0;
+}
+
+footer a {
+  color: var(--electric-light);
+  border-bottom: 1px solid transparent;
+}
+
+footer a:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+footer a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+
+.copyright {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}
+
+/* ---------- 10. Animations ---------- */
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flotte {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- 11. Responsive ---------- */
+
+/* Tablettes et petits ordinateurs */
+@media (max-width: 1000px) {
+  .mise-en-page {
+    flex-direction: column;
+  }
+
+  aside#video {
+    position: static;
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Tablettes portrait */
+@media (max-width: 768px) {
+  #presentation .groupe,
+  .deux-colonnes {
+    flex-direction: column;
+  }
+
+  .entete-page {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .barre {
+    justify-content: center;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .conteneur {
+    padding: 0 16px;
+  }
+
+  .mise-en-page {
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+
+  article {
+    padding: 20px;
+  }
+
+  nav a {
+    padding: 7px 11px;
+    font-size: 0.85rem;
+  }
+
+  .entete-page > img {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Accessibilité : réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #liste .metier {
+    opacity: 1;
+  }
+}

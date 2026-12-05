@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Icône de flèches circulaires">
+  <rect width="64" height="64" rx="16" fill="#fff4e0"/>
+  <g fill="none" stroke="#d98a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 26a17 17 0 0 0-30-5"/>
+    <path d="M17 12v10h10"/>
+    <path d="M16 38a17 17 0 0 0 30 5"/>
+    <path d="M47 52V42H37"/>
+  </g>
+</svg>

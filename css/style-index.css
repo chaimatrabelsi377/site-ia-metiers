@@ -1,0 +1,642 @@
+
+/* ---------- 1. Variables et réinitialisation ---------- */
+:root {
+  --night: #0a1128;
+  --navy: #101a3d;
+  --electric: #2f6bff;
+  --electric-light: #5b9bff;
+  --white: #ffffff;
+  --grey-50: #f5f7fb;
+  --grey-100: #eceff6;
+  --grey-300: #c5cbdb;
+  --grey-500: #6b7390;
+  --grey-700: #3a4160;
+  --red: #d6453d;
+  --amber: #d98a00;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(10, 17, 40, 0.10);
+  --font-title: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--grey-700);
+  background: var(--grey-50);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--electric);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--navy);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 2. Header ---------- */
+header#haut {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 85% 20%, rgba(47, 107, 255, 0.45), transparent 45%),
+    linear-gradient(135deg, var(--night), var(--navy));
+}
+
+header#haut::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--electric), var(--electric-light), transparent);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.logo img {
+  width: 44px;
+  height: 44px;
+}
+
+.logo:hover {
+  color: var(--electric-light);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+nav a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--grey-100);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+nav a:hover {
+  background: rgba(91, 155, 255, 0.2);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+nav li:first-child a {
+  background: var(--electric);
+  color: var(--white);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 56px 0 72px;
+}
+
+.hero-texte {
+  flex: 1 1 50%;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border: 1px solid rgba(91, 155, 255, 0.5);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--electric-light);
+}
+
+.badge::before {
+  content: "● ";
+  animation: clignote 2s ease-in-out infinite;
+}
+
+header h1 {
+  margin-bottom: 18px;
+  color: var(--white);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+}
+
+header h1 span {
+  color: var(--electric-light);
+}
+
+.hero-texte p {
+  max-width: 520px;
+  margin-bottom: 28px;
+  color: var(--grey-300);
+}
+
+.hero-image {
+  flex: 1 1 45%;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: flotte 6s ease-in-out infinite;
+}
+
+/* ---------- 3. Boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: var(--electric);
+  color: var(--white);
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(47, 107, 255, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.bouton:hover {
+  background: var(--electric-light);
+  color: var(--white);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 26px rgba(47, 107, 255, 0.5);
+}
+
+.bouton-contour {
+  white-space: nowrap;
+  background: transparent;
+  border: 2px solid var(--electric);
+  color: var(--electric);
+  box-shadow: none;
+  padding: 9px 20px;
+  font-size: 0.92rem;
+}
+
+.bouton-contour:hover {
+  background: var(--electric);
+  color: var(--white);
+}
+
+/* ---------- 4. Sections communes ---------- */
+main section {
+  padding: 72px 0;
+}
+
+.titre-section {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.titre-section h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.titre-section h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--electric), var(--electric-light));
+}
+
+.titre-section p {
+  max-width: 640px;
+  margin: 14px auto 0;
+  color: var(--grey-500);
+}
+
+/* ---------- 5. Introduction ---------- */
+#introduction .contenu-intro {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+#introduction .texte {
+  flex: 1 1 55%;
+}
+
+#introduction .texte p + p {
+  margin-top: 16px;
+}
+
+#introduction strong {
+  color: var(--navy);
+}
+
+.chronologie {
+  flex: 1 1 40%;
+  list-style: none;
+  position: relative;
+  padding-left: 28px;
+  border-left: 3px solid var(--grey-300);
+}
+
+.chronologie li {
+  position: relative;
+  padding: 0 0 22px 18px;
+}
+
+.chronologie li:last-child {
+  padding-bottom: 0;
+}
+
+.chronologie li::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--electric);
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.chronologie b {
+  display: block;
+  font-family: var(--font-title);
+  color: var(--electric);
+}
+
+.chiffres {
+  display: flex;
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.chiffre {
+  flex: 1;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--grey-300);
+  text-align: center;
+  font-size: 0.95rem;
+  transition: transform 0.3s ease;
+}
+
+.chiffre:hover {
+  transform: translateY(-6px);
+}
+
+#introduction .chiffre strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  color: var(--electric-light);
+}
+
+.chiffre small {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+/* ---------- 6. Cartes des catégories ---------- */
+#categories {
+  background: var(--white);
+}
+
+.cartes {
+  display: flex;
+  gap: 28px;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 32px 28px;
+  border: 1px solid var(--grey-100);
+  border-top: 5px solid var(--electric);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  animation: apparition 0.7s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carte:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.carte:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(10, 17, 40, 0.18);
+}
+
+.carte.rouge {
+  border-top-color: var(--red);
+}
+
+.carte.ambre {
+  border-top-color: var(--amber);
+}
+
+.carte img {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  transition: transform 0.4s ease;
+}
+
+.carte:hover img {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.carte h3 {
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.carte p {
+  flex: 1;
+  margin-bottom: 20px;
+  color: var(--grey-500);
+  font-size: 0.98rem;
+}
+
+.carte ul {
+  margin-bottom: 22px;
+  padding-left: 20px;
+  font-size: 0.95rem;
+}
+
+.carte .bouton {
+  align-self: flex-start;
+}
+
+/* ---------- 7. Tableau ---------- */
+.tableau-conteneur {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+caption {
+  padding: 14px;
+  caption-side: bottom;
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}
+
+thead th {
+  padding: 16px 20px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-title);
+  text-align: left;
+}
+
+tbody td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--grey-100);
+  vertical-align: top;
+  font-size: 0.97rem;
+}
+
+tbody tr {
+  transition: background 0.25s ease;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--grey-50);
+}
+
+tbody tr:hover {
+  background: #e8f0ff;
+}
+
+tbody td:first-child {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- 8. Footer ---------- */
+footer {
+  padding: 56px 0 28px;
+  background: var(--night);
+  color: var(--grey-300);
+  font-size: 0.95rem;
+}
+
+.pied {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.pied > div {
+  flex: 1 1 260px;
+}
+
+footer h2 {
+  margin-bottom: 14px;
+  color: var(--white);
+  font-size: 1.05rem;
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer li {
+  padding: 5px 0;
+}
+
+footer a {
+  color: var(--electric-light);
+  border-bottom: 1px solid transparent;
+}
+
+footer a:hover {
+  color: var(--white);
+  border-bottom-color: var(--white);
+}
+
+footer a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+
+.copyright {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}
+
+/* ---------- 9. Animations ---------- */
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flotte {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes clignote {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- 10. Responsive ---------- */
+
+/* Tablettes */
+@media (max-width: 960px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 36px 0 56px;
+  }
+
+  .hero-texte p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-image {
+    max-width: 560px;
+  }
+
+  #introduction .contenu-intro,
+  .cartes,
+  .chiffres {
+    flex-direction: column;
+  }
+
+  .barre {
+    justify-content: center;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 560px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .conteneur {
+    padding: 0 16px;
+  }
+
+  main section {
+    padding: 48px 0;
+  }
+
+  nav ul {
+    justify-content: center;
+  }
+
+  nav a {
+    padding: 7px 12px;
+    font-size: 0.88rem;
+  }
+
+  .carte {
+    padding: 24px 20px;
+  }
+
+  thead th,
+  tbody td {
+    padding: 12px;
+  }
+}
+
+/* Accessibilité : réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .carte {
+    opacity: 1;
+  }
+}
